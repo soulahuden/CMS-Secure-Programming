@@ -1,0 +1,165 @@
+/* Small additions on top of Pico classless. Colors come from Pico variables
+   so they follow light/dark mode automatically. */
+
+:root {
+    --pico-font-size: 100%;
+}
+
+/* ---------- Navigation ---------- */
+nav .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    text-decoration: none;
+}
+
+form.inline {
+    display: inline;
+    margin: 0;
+}
+
+button.link {
+    all: unset;
+    cursor: pointer;
+    color: var(--pico-primary);
+}
+button.link:hover { text-decoration: underline; }
+
+/* ---------- Layout ---------- */
+.narrow {
+    max-width: 30rem;
+    margin-inline: auto;
+}
+
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: var(--pico-spacing);
+}
+.page-head hgroup { margin: 0; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: var(--pico-spacing);
+}
+.cards > article {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+.cards > article > footer { margin-top: auto; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: var(--pico-spacing);
+    margin-bottom: calc(var(--pico-spacing) * 2);
+}
+.stats > article { margin: 0; }
+.stats strong {
+    display: block;
+    font-size: 2rem;
+    line-height: 1.1;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+.actions form { margin: 0; }
+.actions button,
+.actions [role=button] {
+    margin: 0;
+    width: auto;
+}
+
+td .actions button,
+td .actions [role=button] {
+    padding: .25rem .6rem;
+    font-size: .875rem;
+}
+
+/* Danger button (delete) */
+button.danger {
+    background-color: var(--pico-del-color);
+    border-color: var(--pico-del-color);
+    color: #fff;
+}
+
+/* Secondary button */
+button.secondary,
+[role=button].secondary {
+    background-color: transparent;
+    color: var(--pico-primary);
+}
+
+/* ---------- Components ---------- */
+.muted { color: var(--pico-muted-color); }
+
+.badge {
+    display: inline-block;
+    padding: .1rem .55rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 600;
+    border: 1px solid var(--pico-muted-border-color);
+    color: var(--pico-muted-color);
+    white-space: nowrap;
+}
+.badge-admin    { color: var(--pico-del-color); border-color: currentColor; }
+.badge-lecturer { color: var(--pico-primary);   border-color: currentColor; }
+.badge-student  { color: var(--pico-ins-color); border-color: currentColor; }
+
+.avatar {
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--pico-muted-border-color);
+}
+
+.profile-head {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+.profile-head h2 { margin: 0; }
+
+.flash {
+    padding: .75rem 1rem;
+    border-radius: var(--pico-border-radius);
+    border-left: 4px solid;
+}
+.flash-success { border-color: var(--pico-ins-color); }
+.flash-error   { border-color: var(--pico-del-color); }
+
+.form-errors {
+    padding: .75rem 1rem;
+    border-radius: var(--pico-border-radius);
+    border-left: 4px solid var(--pico-del-color);
+    margin-bottom: var(--pico-spacing);
+}
+.form-errors ul { margin: 0; }
+
+.empty {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--pico-muted-color);
+}
+
+.error-page {
+    text-align: center;
+    padding-block: 3rem;
+}
+.error-page h1 {
+    font-size: 4rem;
+    margin-bottom: 0;
+}
+
+/* Tables scroll horizontally on small screens */
+.table-wrap { overflow-x: auto; }

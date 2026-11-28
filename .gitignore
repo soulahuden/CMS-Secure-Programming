@@ -1,0 +1,9 @@
+.env
+
+/uploads/avatars/*
+/uploads/materials/*
+!/uploads/avatars/.gitkeep
+!/uploads/materials/.gitkeep
+
+
+.private/
