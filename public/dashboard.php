@@ -1,9 +1,18 @@
 <?php
-session_start();
+require_once __DIR__ . '/../includes/init.php';
+require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/queries/courses.php';
+require_once __DIR__ . '/../includes/queries/enrollments.php';
 
-if ($_SESSION['loggedin'] != true) {
-    header('Location: /auth/login.php');
-    exit;
+require_login();
+
+$role = $_SESSION['role'] ?? '';
+$my_courses = [];
+
+if ($role === 'lecturer') {
+    $my_courses = course_list_by_lecturer($_SESSION['id']);
+} elseif ($role === 'student') {
+    $my_courses = enrollment_list_by_student($_SESSION['id']);
 }
 
 $page_title = 'Dashboard';
@@ -53,5 +62,35 @@ require_once __DIR__ . '/../includes/header.php';
         <footer><a href="/admin/users.php" role="button" class="secondary">Open</a></footer>
     </article>
 </div>
+
+<?php if ($role === 'student' || $role === 'lecturer'): ?>
+<div class="page-head">
+    <h2><?= $role === 'lecturer' ? 'My courses' : 'My enrolled courses' ?></h2>
+</div>
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if (!$my_courses): ?>
+            <tr>
+                <td colspan="2" class="empty"><?= $role === 'lecturer' ? 'You have no courses yet.' : 'You are not enrolled in any course yet.' ?></td>
+            </tr>
+            <?php else: ?>
+                <?php foreach ($my_courses as $course): ?>
+                <tr>
+                    <td><?= htmlspecialchars($course['title']) ?></td>
+                    <td><a href="/courses/view.php?id=<?= (int) $course['id'] ?>">View</a></td>
+                </tr>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+<?php endif; ?>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

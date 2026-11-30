@@ -9,6 +9,7 @@ $user = user_find_by_email($email);
 
 if ($user && password_verify($password, $user['password_hash'])) {
     $_SESSION['loggedin'] = true;
+    $_SESSION['id'] = $user['id'];
     $_SESSION['name'] = $user['name'];
     $_SESSION['email'] = $user['email'];
     $_SESSION['role'] = $user['role'];

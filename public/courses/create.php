@@ -1,4 +1,9 @@
 <?php
+require_once __DIR__ . '/../../includes/init.php';
+require_once __DIR__ . '/../../includes/auth.php';
+
+require_role('lecturer');
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_once __DIR__ . '/../../includes/courses/docreate.php';
 }
