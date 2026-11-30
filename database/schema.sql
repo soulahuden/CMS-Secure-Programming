@@ -9,6 +9,9 @@
 SET NAMES utf8mb4;
 SET time_zone = '+00:00';
 
+CREATE DATABASE IF NOT EXISTS secprog_group_8;
+use secprog_group_8;
+
 -- ------------------------------------------------------------
 --  users
 --  Roles: admin, lecturer, student.
