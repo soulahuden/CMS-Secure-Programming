@@ -24,22 +24,26 @@ email
 role
 */
 
+$page_title = 'Register';
+$layout = 'auth';
+require_once __DIR__ . '/../../includes/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>register</h1>
+<article class="narrow">
+    <h1>Register</h1>
     <form method="post" action="register.php">
-        <label>Name <input type="text" name="name" required></label>
-        <label>Email <input type="email" name="email" required></label>
-        <label>Password <input type="password" name="password" required></label>
+        <label>Name
+            <input type="text" name="name" required>
+        </label>
+        <label>Email
+            <input type="email" name="email" required>
+        </label>
+        <label>Password
+            <input type="password" name="password" required>
+        </label>
         <button type="submit">Register</button>
     </form>
-</body>
-</html>
+    <p>Already have an account? <a href="login.php">Login</a></p>
+</article>
+
+<?php require_once __DIR__ . '/../../includes/footer.php'; ?>

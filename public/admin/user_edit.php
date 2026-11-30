@@ -2,21 +2,21 @@
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_once __DIR__ . '/../../includes/admin/douser_edit.php';
 }
+
+$page_title = 'Edit user';
+require_once __DIR__ . '/../../includes/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>edit user</h1>
+<article class="narrow">
+    <h1>Edit user</h1>
     <form method="post" action="user_edit.php">
         <input type="hidden" name="id" value="">
-        <label>Name <input type="text" name="name" required></label>
-        <label>Email <input type="email" name="email" required></label>
+        <label>Name
+            <input type="text" name="name" required>
+        </label>
+        <label>Email
+            <input type="email" name="email" required>
+        </label>
         <label>Role
             <select name="role">
                 <option value="student">student</option>
@@ -24,7 +24,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <option value="admin">admin</option>
             </select>
         </label>
-        <button type="submit">Save</button>
+        <div class="actions">
+            <button type="submit">Save</button>
+            <a href="users.php" role="button" class="secondary">Cancel</a>
+        </div>
     </form>
-</body>
-</html>
+    <form method="post" action="user_delete.php">
+        <input type="hidden" name="id" value="">
+        <button type="submit" class="danger">Delete user</button>
+    </form>
+</article>
+
+<?php require_once __DIR__ . '/../../includes/footer.php'; ?>

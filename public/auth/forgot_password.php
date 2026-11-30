@@ -2,20 +2,22 @@
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_once __DIR__ . '/../../includes/auth/doforgot_password.php';
 }
+
+$page_title = 'Forgot password';
+$layout = 'auth';
+require_once __DIR__ . '/../../includes/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>forgot password</h1>
+<article class="narrow">
+    <h1>Forgot password</h1>
+    <p class="muted">Enter your email and we will send a reset link.</p>
     <form method="post" action="forgot_password.php">
-        <label>Email <input type="email" name="email" required></label>
+        <label>Email
+            <input type="email" name="email" required>
+        </label>
         <button type="submit">Send reset link</button>
     </form>
-</body>
-</html>
+    <p><a href="login.php">Back to login</a></p>
+</article>
+
+<?php require_once __DIR__ . '/../../includes/footer.php'; ?>

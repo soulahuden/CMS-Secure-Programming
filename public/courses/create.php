@@ -2,21 +2,25 @@
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_once __DIR__ . '/../../includes/courses/docreate.php';
 }
+
+$page_title = 'Create course';
+require_once __DIR__ . '/../../includes/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>create course</h1>
+<article class="narrow">
+    <h1>Create course</h1>
     <form method="post" action="create.php">
-        <label>Title <input type="text" name="title" required></label>
-        <label>Description <textarea name="description"></textarea></label>
-        <button type="submit">Create</button>
+        <label>Title
+            <input type="text" name="title" required>
+        </label>
+        <label>Description
+            <textarea name="description"></textarea>
+        </label>
+        <div class="actions">
+            <button type="submit">Create</button>
+            <a href="index.php" role="button" class="secondary">Cancel</a>
+        </div>
     </form>
-</body>
-</html>
+</article>
+
+<?php require_once __DIR__ . '/../../includes/footer.php'; ?>

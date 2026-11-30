@@ -2,21 +2,25 @@
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_once __DIR__ . '/../../includes/profile/doedit.php';
 }
+
+$page_title = 'Edit profile';
+require_once __DIR__ . '/../../includes/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>edit profile</h1>
+<article class="narrow">
+    <h1>Edit profile</h1>
     <form method="post" action="edit.php">
-        <label>Name <input type="text" name="name" required></label>
-        <label>Bio <textarea name="bio"></textarea></label>
-        <button type="submit">Save</button>
+        <label>Name
+            <input type="text" name="name" required>
+        </label>
+        <label>Bio
+            <textarea name="bio"></textarea>
+        </label>
+        <div class="actions">
+            <button type="submit">Save</button>
+            <a href="index.php" role="button" class="secondary">Cancel</a>
+        </div>
     </form>
-</body>
-</html>
+</article>
+
+<?php require_once __DIR__ . '/../../includes/footer.php'; ?>
