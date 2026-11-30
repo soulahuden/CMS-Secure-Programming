@@ -1,1 +1,12 @@
 <?php
+
+require_once __DIR__ . '/../db.php';
+
+function user_find_by_email(string $email): ?array
+{
+    $query = db()->prepare('SELECT name, email, password_hash, role FROM users WHERE email = ?');
+    $query->execute([$email]);
+    $user = $query->fetch();
+
+    return $user ?: null;
+}

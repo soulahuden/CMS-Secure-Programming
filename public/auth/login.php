@@ -3,6 +3,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_once __DIR__ . '/../../includes/auth/dologin.php';
 }
 
+$login_error = $_GET['error'] ?? '';
+
 $page_title = 'Login';
 $layout = 'auth';
 require_once __DIR__ . '/../../includes/header.php';
@@ -10,6 +12,9 @@ require_once __DIR__ . '/../../includes/header.php';
 
 <article class="narrow">
     <h1>Login</h1>
+    <?php if ($login_error !== ''): ?>
+        <p class="flash flash-error"><?= htmlspecialchars($login_error) ?></p>
+    <?php endif; ?>
     <form method="post" action="login.php">
         <label>Email
             <input type="email" name="email" required>

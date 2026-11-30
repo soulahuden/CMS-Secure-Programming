@@ -1,4 +1,11 @@
 <?php
+session_start();
+
+if ($_SESSION['loggedin'] != true) {
+    header('Location: /auth/login.php');
+    exit;
+}
+
 $page_title = 'Dashboard';
 require_once __DIR__ . '/../includes/header.php';
 ?>
@@ -6,7 +13,11 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="page-head">
     <hgroup>
         <h1>Dashboard</h1>
-        <p>Course Management System</p>
+        <p>
+            <?= htmlspecialchars($_SESSION['name']) ?>
+            · <?= htmlspecialchars($_SESSION['email']) ?>
+            · <?= htmlspecialchars($_SESSION['role']) ?>
+        </p>
     </hgroup>
 </div>
 

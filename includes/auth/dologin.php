@@ -1,13 +1,20 @@
 <?php
-require_once __DIR__ . '/../init.php';
-require_once __DIR__ . '/../auth.php';
-require_once __DIR__ . '/../queries/users.php';
-require_once __DIR__ . '/../queries/login_attempts.php';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: /auth/login.php');
+require_once __DIR__ . '/../init.php';
+require_once __DIR__ . '/../queries/users.php';
+
+$email = $_POST['email'] ?? '';
+$password = $_POST['password'] ?? '';
+$user = user_find_by_email($email);
+
+if ($user && password_verify($password, $user['password_hash'])) {
+    $_SESSION['loggedin'] = true;
+    $_SESSION['name'] = $user['name'];
+    $_SESSION['email'] = $user['email'];
+    $_SESSION['role'] = $user['role'];
+    header('Location: /dashboard.php');
     exit;
 }
 
-header('Location: /auth/login.php');
+header('Location: /auth/login.php?error=' . urlencode('Invalid email or password.'));
 exit;
