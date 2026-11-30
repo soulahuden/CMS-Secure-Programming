@@ -15,6 +15,8 @@
 --  (Guest is NOT a row — it is simply a visitor with no account.)
 -- ============================================================
 
+use secprog_group_8;
+
 SET NAMES utf8mb4;
 
 -- ------------------------------------------------------------
