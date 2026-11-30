@@ -30,6 +30,7 @@ require_once __DIR__ . '/../../includes/header.php';
         <h1><?= htmlspecialchars($course['title']) ?></h1>
         <?php if ($is_owner): ?>
             <a href="edit.php?id=<?= (int) $course['id'] ?>" role="button" class="secondary">Edit</a>
+            <a href="students.php?id=<?= (int) $course['id'] ?>" role="button" class="secondary">Students</a>
         <?php endif; ?>
     </div>
     <p class="muted">Lecturer: <?= htmlspecialchars($course['lecturer_name']) ?></p>
