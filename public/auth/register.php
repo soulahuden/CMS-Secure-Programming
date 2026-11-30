@@ -1,5 +1,5 @@
 <?php
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     require_once __DIR__ . '/../../includes/auth/doregister.php';
 }
 
@@ -24,6 +24,8 @@ email
 role
 */
 
+$register_error = $_GET['error'] ?? '';
+
 $page_title = 'Register';
 $layout = 'auth';
 require_once __DIR__ . '/../../includes/header.php';
@@ -31,6 +33,9 @@ require_once __DIR__ . '/../../includes/header.php';
 
 <article class="narrow">
     <h1>Register</h1>
+    <?php if ($register_error != ''): ?>
+        <p class="flash flash-error"><?= htmlspecialchars($register_error) ?></p>
+    <?php endif; ?>
     <form method="post" action="register.php">
         <label>Name
             <input type="text" name="name" required>
