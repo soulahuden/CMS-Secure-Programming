@@ -5,6 +5,8 @@ require_once __DIR__ . '/../upload.php';
 require_once __DIR__ . '/../queries/courses.php';
 require_once __DIR__ . '/../queries/materials.php';
 
+csrf_check();
+
 require_role('lecturer');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

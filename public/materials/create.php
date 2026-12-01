@@ -24,6 +24,7 @@ require_once __DIR__ . '/../../includes/header.php';
 <article class="narrow">
     <h1>Add material</h1>
     <form method="post" action="create.php?course_id=<?= (int) $course['id'] ?>" enctype="multipart/form-data">
+        <?= csrf_field() ?>
         <input type="hidden" name="course_id" value="<?= (int) $course['id'] ?>">
         <label>Title
             <input type="text" name="title" required>

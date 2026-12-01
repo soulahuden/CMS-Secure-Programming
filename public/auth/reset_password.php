@@ -11,6 +11,7 @@ require_once __DIR__ . '/../../includes/header.php';
 <article class="narrow">
     <h1>Reset password</h1>
     <form method="post" action="reset_password.php">
+        <?= csrf_field() ?>
         <input type="hidden" name="token" value="">
         <label>New password
             <input type="password" name="password" required>

@@ -40,11 +40,13 @@ require_once __DIR__ . '/../../includes/header.php';
         <?php if ($is_enrolled): ?>
             <p class="muted">You are enrolled in this course.</p>
             <form method="post" action="unenroll.php">
+        <?= csrf_field() ?>
                 <input type="hidden" name="course_id" value="<?= (int) $course['id'] ?>">
                 <button type="submit" class="secondary">Unenroll</button>
             </form>
         <?php else: ?>
             <form method="post" action="enroll.php">
+        <?= csrf_field() ?>
                 <input type="hidden" name="course_id" value="<?= (int) $course['id'] ?>">
                 <button type="submit">Enroll</button>
             </form>

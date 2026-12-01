@@ -37,6 +37,7 @@ require_once __DIR__ . '/../../includes/header.php';
         <p class="flash flash-error"><?= htmlspecialchars($register_error) ?></p>
     <?php endif; ?>
     <form method="post" action="register.php">
+        <?= csrf_field() ?>
         <label>Name
             <input type="text" name="name" required>
         </label>

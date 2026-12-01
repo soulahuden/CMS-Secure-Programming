@@ -7,5 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+csrf_check();
+
 header('Location: /profile/edit.php');
 exit;

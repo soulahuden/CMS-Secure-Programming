@@ -15,6 +15,7 @@ require_once __DIR__ . '/../../includes/header.php';
 <article class="narrow">
     <h1>Create course</h1>
     <form method="post" action="create.php">
+        <?= csrf_field() ?>
         <label>Title
             <input type="text" name="title" required>
         </label>

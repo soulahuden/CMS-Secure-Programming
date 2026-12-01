@@ -8,5 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+csrf_check();
+
 header('Location: /auth/reset_password.php');
 exit;

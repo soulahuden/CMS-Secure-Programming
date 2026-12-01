@@ -16,6 +16,7 @@ require_once __DIR__ . '/../../includes/header.php';
         <p class="flash flash-error"><?= htmlspecialchars($login_error) ?></p>
     <?php endif; ?>
     <form method="post" action="login.php">
+        <?= csrf_field() ?>
         <label>Email
             <input type="email" name="email" required>
         </label>

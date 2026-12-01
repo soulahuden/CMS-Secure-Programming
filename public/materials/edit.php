@@ -32,6 +32,7 @@ require_once __DIR__ . '/../../includes/header.php';
 <article class="narrow">
     <h1>Edit material</h1>
     <form method="post" action="edit.php?id=<?= (int) $material['id'] ?>" enctype="multipart/form-data">
+        <?= csrf_field() ?>
         <input type="hidden" name="id" value="<?= (int) $material['id'] ?>">
         <label>Title
             <input type="text" name="title" value="<?= htmlspecialchars($material['title']) ?>" required>
@@ -51,6 +52,7 @@ require_once __DIR__ . '/../../includes/header.php';
         </div>
     </form>
     <form method="post" action="delete.php">
+        <?= csrf_field() ?>
         <input type="hidden" name="id" value="<?= (int) $material['id'] ?>">
         <button type="submit" class="danger">Delete material</button>
     </form>

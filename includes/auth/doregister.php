@@ -1,6 +1,9 @@
 <?php
 
+require_once __DIR__ . '/../init.php';
 require_once __DIR__ . '/../queries/users.php';
+
+csrf_check();
 
 $name = $_POST['name'] ?? '';
 $email = $_POST['email'] ?? '';

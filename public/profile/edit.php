@@ -10,6 +10,7 @@ require_once __DIR__ . '/../../includes/header.php';
 <article class="narrow">
     <h1>Edit profile</h1>
     <form method="post" action="edit.php">
+        <?= csrf_field() ?>
         <label>Name
             <input type="text" name="name" required>
         </label>

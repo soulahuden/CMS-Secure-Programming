@@ -7,6 +7,7 @@ require_once __DIR__ . '/../../includes/header.php';
     <h1>Change photo</h1>
     <p><img class="avatar" src="/assets/img/default-avatar.png" alt="" width="96" height="96"></p>
     <form method="post" action="photo.php" enctype="multipart/form-data">
+        <?= csrf_field() ?>
         <label>Photo
             <input type="file" name="photo" accept="image/*" required>
         </label>

@@ -9,5 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+csrf_check();
+
 header('Location: /auth/forgot_password.php');
 exit;

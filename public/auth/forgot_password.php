@@ -12,6 +12,7 @@ require_once __DIR__ . '/../../includes/header.php';
     <h1>Forgot password</h1>
     <p class="muted">Enter your email and we will send a reset link.</p>
     <form method="post" action="forgot_password.php">
+        <?= csrf_field() ?>
         <label>Email
             <input type="email" name="email" required>
         </label>

@@ -3,6 +3,8 @@ require_once __DIR__ . '/../init.php';
 require_once __DIR__ . '/../auth.php';
 require_once __DIR__ . '/../queries/enrollments.php';
 
+csrf_check();
+
 require_role('student');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

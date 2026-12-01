@@ -10,6 +10,7 @@ require_once __DIR__ . '/../../includes/header.php';
 <article class="narrow">
     <h1>Edit user</h1>
     <form method="post" action="user_edit.php">
+        <?= csrf_field() ?>
         <input type="hidden" name="id" value="">
         <label>Name
             <input type="text" name="name" required>
@@ -30,6 +31,7 @@ require_once __DIR__ . '/../../includes/header.php';
         </div>
     </form>
     <form method="post" action="user_delete.php">
+        <?= csrf_field() ?>
         <input type="hidden" name="id" value="">
         <button type="submit" class="danger">Delete user</button>
     </form>
