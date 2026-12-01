@@ -26,6 +26,9 @@ CREATE TABLE users (
     role          ENUM('admin','lecturer','student') NOT NULL DEFAULT 'student',
     bio           TEXT NULL,
     avatar_path   VARCHAR(255) NULL,                     -- filename inside uploads/avatars/
+    security_answer_1_hash VARCHAR(255) NULL,
+    security_answer_2_hash VARCHAR(255) NULL,
+    security_answer_3_hash VARCHAR(255) NULL,
     is_active     TINYINT(1) NOT NULL DEFAULT 1,         -- admin can deactivate an account
     created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 

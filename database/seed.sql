@@ -22,10 +22,10 @@ SET NAMES utf8mb4;
 -- ------------------------------------------------------------
 --  Users  (ids 1,2,3 are referenced by the data below)
 -- ------------------------------------------------------------
-INSERT INTO users (id, name, email, password_hash, role, bio, is_active) VALUES
-(1, 'Admin User',    'admin@cms.test',    '$2y$10$zXebBLtodDTfKj15OkCYTOdBBhau8Sb5ZZYUh0zSIh/YV0Q6JIfvq', 'admin',    'System administrator.',          1),
-(2, 'Lecturer User', 'lecturer@cms.test', '$2y$10$zXebBLtodDTfKj15OkCYTOdBBhau8Sb5ZZYUh0zSIh/YV0Q6JIfvq', 'lecturer', 'Teaches the sample courses.',    1),
-(3, 'Student User',  'student@cms.test',  '$2y$10$zXebBLtodDTfKj15OkCYTOdBBhau8Sb5ZZYUh0zSIh/YV0Q6JIfvq', 'student',  'Enrolled in a sample course.',   1);
+INSERT INTO users (id, name, email, password_hash, role, bio, is_active, security_answer_1_hash, security_answer_2_hash, security_answer_3_hash) VALUES
+(1, 'Admin User',    'admin@cms.test',    '$2y$10$zXebBLtodDTfKj15OkCYTOdBBhau8Sb5ZZYUh0zSIh/YV0Q6JIfvq', 'admin',    'System administrator.',          1, '$2y$10$/5IT.pDjlKirVNjqNJrHN.0hbz/w5IimtQ9H4UvuA8YL/Vr1UtMEC', '$2y$10$Axb4d6LOKj4dxLUz5fOEdONmKYsslwnJ9gKR/PAdPy/0Bjr5Y0KsO', '$2y$10$MAcv335oE528t0HtU1BbXuq0YOtm8Kn0yijLwGSLNNjzWCSngdiBa'),
+(2, 'Lecturer User', 'lecturer@cms.test', '$2y$10$zXebBLtodDTfKj15OkCYTOdBBhau8Sb5ZZYUh0zSIh/YV0Q6JIfvq', 'lecturer', 'Teaches the sample courses.',    1, '$2y$10$/5IT.pDjlKirVNjqNJrHN.0hbz/w5IimtQ9H4UvuA8YL/Vr1UtMEC', '$2y$10$Axb4d6LOKj4dxLUz5fOEdONmKYsslwnJ9gKR/PAdPy/0Bjr5Y0KsO', '$2y$10$MAcv335oE528t0HtU1BbXuq0YOtm8Kn0yijLwGSLNNjzWCSngdiBa'),
+(3, 'Student User',  'student@cms.test',  '$2y$10$zXebBLtodDTfKj15OkCYTOdBBhau8Sb5ZZYUh0zSIh/YV0Q6JIfvq', 'student',  'Enrolled in a sample course.',   1, '$2y$10$/5IT.pDjlKirVNjqNJrHN.0hbz/w5IimtQ9H4UvuA8YL/Vr1UtMEC', '$2y$10$Axb4d6LOKj4dxLUz5fOEdONmKYsslwnJ9gKR/PAdPy/0Bjr5Y0KsO', '$2y$10$MAcv335oE528t0HtU1BbXuq0YOtm8Kn0yijLwGSLNNjzWCSngdiBa');
 
 -- ------------------------------------------------------------
 --  Courses  (owned by the lecturer, user id 2)

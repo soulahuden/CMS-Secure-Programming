@@ -8,9 +8,17 @@ csrf_check();
 $name = $_POST['name'] ?? '';
 $email = $_POST['email'] ?? '';
 $password = $_POST['password'] ?? '';
+$answer_1 = $_POST['answer_1'] ?? '';
+$answer_2 = $_POST['answer_2'] ?? '';
+$answer_3 = $_POST['answer_3'] ?? '';
 
 if ($name == '' || $email == '' || $password == '') {
     header('Location: /auth/register.php?error=' . urlencode('Fill in all fields.'));
+    exit;
+}
+
+if ($answer_1 == '' || $answer_2 == '' || $answer_3 == '') {
+    header('Location: /auth/register.php?error=' . urlencode('Answer all security questions.'));
     exit;
 }
 
@@ -51,6 +59,10 @@ if (user_find_by_email($email)) {
     exit;
 }
 
-user_create($name, $email, password_hash($password, PASSWORD_DEFAULT));
+$answer_1_hash = password_hash(strtolower(trim($answer_1)), PASSWORD_DEFAULT);
+$answer_2_hash = password_hash(strtolower(trim($answer_2)), PASSWORD_DEFAULT);
+$answer_3_hash = password_hash(strtolower(trim($answer_3)), PASSWORD_DEFAULT);
+
+user_create($name, $email, password_hash($password, PASSWORD_DEFAULT), $answer_1_hash, $answer_2_hash, $answer_3_hash);
 header('Location: /auth/login.php');
 exit;
