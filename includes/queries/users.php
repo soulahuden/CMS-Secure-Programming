@@ -31,3 +31,24 @@ function user_update_password(int $id, string $password_hash): void
     $query = db()->prepare('UPDATE users SET password_hash = ? WHERE id = ?');
     $query->execute([$password_hash, $id]);
 }
+
+function user_find_by_id(int $id): ?array
+{
+    $query = db()->prepare('SELECT id, name, email, role, bio, avatar_path, is_active FROM users WHERE id = ?');
+    $query->execute([$id]);
+    $user = $query->fetch();
+
+    return $user ?: null;
+}
+
+function user_update_profile(int $id, string $name, string $bio): void
+{
+    $query = db()->prepare('UPDATE users SET name = ?, bio = ? WHERE id = ?');
+    $query->execute([$name, $bio, $id]);
+}
+
+function user_update_avatar(int $id, string $avatar_path): void
+{
+    $query = db()->prepare('UPDATE users SET avatar_path = ? WHERE id = ?');
+    $query->execute([$avatar_path, $id]);
+}
