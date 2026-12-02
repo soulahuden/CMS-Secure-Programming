@@ -10,6 +10,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $user = user_find_by_id($_SESSION['id']);
+
+if (!$user) {
+    header('Location: /auth/login.php');
+    exit;
+}
+
 $profile_error = $_GET['error'] ?? '';
 
 $page_title = 'Edit profile';
@@ -24,10 +30,10 @@ require_once __DIR__ . '/../../includes/header.php';
     <form method="post" action="edit.php">
         <?= csrf_field() ?>
         <label>Name
-            <input type="text" name="name" value="<?= htmlspecialchars($user['name']) ?>" maxlength="100" required>
+            <input type="text" name="name" value="<?= htmlspecialchars($user['name']) ?>" minlength="2" maxlength="100" required>
         </label>
         <label>Bio
-            <textarea name="bio" maxlength="1000"><?= htmlspecialchars($user['bio'] ?? '') ?></textarea>
+            <textarea name="bio" maxlength="500"><?= htmlspecialchars($user['bio'] ?? '') ?></textarea>
         </label>
         <div class="actions">
             <button type="submit">Save</button>

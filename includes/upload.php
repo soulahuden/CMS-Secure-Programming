@@ -51,34 +51,43 @@ function save_avatar_file(array $file): ?string
         return null;
     }
 
+    if (!is_uploaded_file($file['tmp_name'])) {
+        return null;
+    }
+
     if ($file['size'] > 2 * 1024 * 1024) {
         return null;
     }
 
     $allowed = [
-        'png' => 'image/png',
-        'jpg' => 'image/jpeg',
-        'jpeg' => 'image/jpeg',
+        'image/png' => 'png',
+        'image/jpeg' => 'jpg',
     ];
-
-    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-
-    if (!isset($allowed[$ext])) {
-        return null;
-    }
 
     $finfo = new finfo(FILEINFO_MIME_TYPE);
     $mime = $finfo->file($file['tmp_name']);
 
-    if ($mime !== $allowed[$ext]) {
+    if (!isset($allowed[$mime])) {
         return null;
     }
 
-    if (getimagesize($file['tmp_name']) === false) {
+    $info = getimagesize($file['tmp_name']);
+
+    if ($info === false || $info['mime'] !== $mime) {
         return null;
     }
 
-    $filename = bin2hex(random_bytes(16)) . '.' . $ext;
+    if ($info[0] > 2000 || $info[1] > 2000) {
+        return null;
+    }
+
+    $content = file_get_contents($file['tmp_name']);
+
+    if (stripos($content, '<?php') !== false) {
+        return null;
+    }
+
+    $filename = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
     $destination = __DIR__ . '/../uploads/avatars/' . $filename;
 
     if (!move_uploaded_file($file['tmp_name'], $destination)) {

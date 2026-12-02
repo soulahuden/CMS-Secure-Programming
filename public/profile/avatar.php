@@ -6,13 +6,16 @@ require_once __DIR__ . '/../../includes/queries/users.php';
 require_login();
 
 $user = user_find_by_id($_SESSION['id']);
-$path = '';
+$avatar = $user['avatar_path'] ?? '';
 
-if ($user && $user['avatar_path']) {
-    $path = __DIR__ . '/../../uploads/avatars/' . basename($user['avatar_path']);
+if (!preg_match('/^[a-f0-9]{32}\.(jpg|jpeg|png)$/', $avatar)) {
+    header('Location: /assets/img/default-avatar.png');
+    exit;
 }
 
-if ($path === '' || !is_file($path)) {
+$path = __DIR__ . '/../../uploads/avatars/' . $avatar;
+
+if (!is_file($path)) {
     header('Location: /assets/img/default-avatar.png');
     exit;
 }
