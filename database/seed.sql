@@ -1,5 +1,5 @@
 -- ============================================================
---  Course Management System — Seed / Sample Data
+--  Kuli Ah! (Course Management System) — Seed / Sample Data
 --
 --  Run this AFTER schema.sql.
 --

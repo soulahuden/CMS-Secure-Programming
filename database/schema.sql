@@ -1,5 +1,5 @@
 -- ============================================================
---  Course Management System — Database Schema
+--  Kuli Ah! (Course Management System) — Database Schema
 --  Engine : InnoDB (required for foreign keys)
 --  Charset: utf8mb4 (full Unicode support)
 --

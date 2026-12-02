@@ -1,5 +1,5 @@
 <?php
-$page_title = $page_title ?? 'CMS';
+$page_title = $page_title ?? '';
 $layout = $layout ?? 'app';
 ?>
 <!DOCTYPE html>
@@ -7,7 +7,8 @@ $layout = $layout ?? 'app';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($page_title) ?></title>
+    <title><?= $page_title !== '' ? htmlspecialchars($page_title) . ' | ' : '' ?>Kuli Ah!</title>
+    <link rel="icon" type="image/png" href="/assets/img/logo.png">
     <link rel="stylesheet" href="/assets/css/pico.classless.min.css">
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
@@ -18,7 +19,7 @@ $layout = $layout ?? 'app';
             <li>
                 <a class="brand" href="/dashboard.php">
                     <img src="/assets/img/logo.png" alt="" width="28" height="28">
-                    CMS
+                    Kuli Ah!
                 </a>
             </li>
         </ul>
@@ -37,3 +38,6 @@ $layout = $layout ?? 'app';
     </nav>
 </header>
 <main>
+<?php if ($layout === 'auth'): ?>
+    <p class="auth-logo"><img src="/assets/img/logo-full.png" alt="Kuli Ah!" width="240" height="101"></p>
+<?php endif; ?>

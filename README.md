@@ -1,6 +1,8 @@
-# Course Management System
+# Kuli Ah!
 
-A web-based Course Management System for universities.
+![Kuli Ah!](public/assets/img/logo-full.png)
+
+A web-based Course Management System (CMS) for universities.
 
 
 

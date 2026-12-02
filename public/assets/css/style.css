@@ -13,6 +13,11 @@ nav .brand {
     text-decoration: none;
 }
 
+.auth-logo {
+    text-align: center;
+    margin: 0 0 1rem;
+}
+
 form.inline {
     display: inline;
     margin: 0;
